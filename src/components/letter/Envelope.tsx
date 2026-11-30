@@ -25,7 +25,7 @@ const wait = (n: number) => new Promise<void>((r) => setTimeout(r, n));
 type Props = {
   content: SheetContent;
   mode?: "live" | "preview";
-  /** Fired once, when the letter is taken out of the envelope or read as plain text (live mode only). */
+  /** Fired once, when the letter is taken out of the envelope or read in large text (live mode only). */
   onOpened?: () => void;
   onClose?: () => void;
 };
@@ -214,9 +214,6 @@ export function Envelope({ content, mode = "live", onOpened, onClose }: Props) {
           <p className={styles.hint} aria-live="polite">
             {HINTS[hint]}
           </p>
-          <button type="button" className={styles.plain} onClick={readText}>
-            Read as plain text
-          </button>
         </div>
       )}
 
