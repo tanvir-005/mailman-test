@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LetterStatus {
+  DRAFT
+  SENT
+  RETRACTED
+  DISABLED
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+model User {
+  id            String     @id @default(cuid())
+  name          String?
+  email         String?    @unique
+  emailVerified DateTime?
+  image         String?
+  status        UserStatus @default(ACTIVE)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  letters  Letter[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// sessionToken stores a SHA-256 hash of the cookie value, never the raw token.
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Letter {
+  id     String       @id @default(cuid())
+  ownerId String
+  status LetterStatus @default(DRAFT)
+
+  title         String   @default("")
+  recipientName String   @default("")
+  senderName    String   @default("")
+  panels        String[] @default([])
+  signature     String   @default("")
+  themeId       String   @default("sky")
+  paperType     String   @default("tri-fold")
+
+  token        String?   @unique
+  passcodeHash String?
+  expiryDays   Int?
+  expiresAt    DateTime?
+
+  sentAt         DateTime?
+  retractedAt    DateTime?
+  disabledAt     DateTime?
+  disabledReason String?
+  deletedAt      DateTime?
+
+  firstOpenedAt DateTime?
+  lastOpenedAt  DateTime?
+  openCount     Int       @default(0)
+
+  copiedFromId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  owner    User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  opens    LetterOpen[]
+  attempts PasscodeAttempt[]
+  reports  Report[]
+
+  @@index([ownerId, status])
+  @@index([status])
+  @@index([sentAt])
+}
+
+model LetterOpen {
+  id       String   @id @default(cuid())
+  letterId String
+  openedAt DateTime @default(now())
+
+  letter Letter @relation(fields: [letterId], references: [id], onDelete: Cascade)
+
+  @@index([letterId, openedAt])
+}
+
+model PasscodeAttempt {
+  id        String   @id @default(cuid())
+  letterId  String
+  ipHash    String
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  letter Letter @relation(fields: [letterId], references: [id], onDelete: Cascade)
+
+  @@index([letterId, ipHash, createdAt])
+}
+
+model Report {
+  id             String       @id @default(cuid())
+  letterId       String
+  reason         String
+  details        String?
+  reporterIpHash String?
+  status         ReportStatus @default(OPEN)
+  resolutionNote String?
+  createdAt      DateTime     @default(now())
+  resolvedAt     DateTime?
+
+  letter Letter @relation(fields: [letterId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([reporterIpHash, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  targetType String
+  targetId   String?
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([targetType, targetId])
+  @@index([action, createdAt])
+  @@index([createdAt])
+}

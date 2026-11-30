@@ -1,0 +1,14 @@
+.overlay {
+  position: fixed; inset: 0; z-index: 30; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: var(--letter-bg); color: var(--letter-ink); font-family: var(--font-body);
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 20px calc(env(safe-area-inset-bottom, 0px) + 40px);
+}
+.sheet { position: relative; max-width: 38rem; margin: 0 auto; padding-top: 48px; }
+.close {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 16px;
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--letter-line);
+  background: rgba(255, 255, 255, .92); color: var(--letter-ink); font: inherit; cursor: pointer;
+}
+.greeting { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 6vw, 2.6rem); margin: 0 0 .6em; }
+.p { font-size: clamp(1.125rem, 1rem + .6vw, 1.3rem); line-height: 1.75; margin: 0 0 1.1em; overflow-wrap: anywhere; }
+.sign { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.6rem, 5vw, 2rem); margin-top: 1.4em; }

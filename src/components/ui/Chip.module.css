@@ -1,0 +1,9 @@
+.chip {
+  display: inline-flex; align-items: center; padding: 2px var(--space-3);
+  border-radius: var(--radius-full); font-size: 0.8125rem; font-weight: 500; white-space: nowrap;
+}
+.neutral { background: var(--bg-sunken); color: var(--text-muted); }
+.info { background: var(--info-bg); color: var(--accent); }
+.success { background: var(--success-bg); color: var(--success); }
+.warning { background: var(--warning-bg); color: var(--warning); }
+.danger { background: var(--danger-bg); color: var(--danger); }

@@ -1,0 +1,12 @@
+.gate { display: grid; gap: var(--space-3); justify-items: center; text-align: center; width: min(26rem, 92vw); }
+.lock { font-size: 2.25rem; color: var(--accent); }
+.gateTitle { font-size: 2rem; }
+.gateSub { color: var(--text-muted); }
+.gateForm { display: grid; gap: var(--space-3); width: 100%; text-align: left; margin-top: var(--space-2); }
+.wait { color: var(--warning); font-size: 0.9375rem; }
+.report {
+  position: fixed; z-index: 5; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  background: none; border: none; font: inherit; font-size: 0.8125rem; cursor: pointer;
+  color: var(--hint-color); opacity: 0.75; text-decoration: underline; padding: var(--space-2);
+}
+.report:hover { opacity: 1; }

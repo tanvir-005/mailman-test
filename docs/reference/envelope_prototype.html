@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sky Blue Envelope and Folded Letter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400&display=swap">
+<style>
+  /* =====================================================================
+     THEME: change anything in this block and the whole page follows.
+     ===================================================================== */
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+
+    /* Sky palette */
+    --sky-50:  #f7fcff;
+    --sky-100: #e3f3fd;
+    --sky-200: #c6e4f7;
+    --sky-300: #9fd0f0;
+    --sky-400: #74b8e6;
+    --sky-500: #5aa5d8;
+    --sky-700: #2c6a96;
+    --butter:  #f7dc86;
+
+    /* Page */
+    --bg-top: var(--sky-50);
+    --bg-bottom: var(--sky-100);
+    --hint-color: #4f7a99;
+    --shadow-color: rgba(44, 106, 150, .32);
+
+    /* Page flowers: tiled pattern + two large corner blooms */
+    --bg-motif-color: var(--sky-200);
+    --bg-motif-opacity: .55;
+    --bg-motif-size: 120px;
+    --bloom-color: var(--sky-200);
+    --bloom-opacity: .8;
+    --bloom-size: min(46vmin, 380px);
+
+    /* Envelope */
+    --env-back: var(--sky-500);
+    --env-side: #9ccdee;      /* left and right pieces share this one color */
+    --env-bottom: #acd7f3;    /* top layer of the pocket, catches a little more light */
+    --env-flap: #b6dcf5;
+    --flap-h: 62%;            /* flap length in envelope heights; its tip sits below the pocket seams, so it overlaps them */
+    /* Organic shapes: slightly bowed edges and a softened tip, never a perfect triangle */
+    --flap-shape: polygon(0.0% 0.0%, 3.0% 7.0%, 6.1% 14.0%, 9.3% 21.0%, 12.5% 27.9%, 15.7% 34.9%, 19.1% 41.8%, 22.5% 48.8%, 26.0% 55.7%, 29.5% 62.6%, 33.1% 69.5%, 36.8% 76.4%, 40.5% 83.3%, 44.3% 90.1%, 48.2% 97.0%, 48.5% 97.4%, 48.8% 97.8%, 49.2% 98.0%, 49.6% 98.1%, 50.0% 98.2%, 50.4% 98.1%, 50.8% 98.0%, 51.2% 97.8%, 51.5% 97.4%, 51.8% 97.0%, 55.7% 90.1%, 59.5% 83.3%, 63.2% 76.4%, 66.9% 69.5%, 70.5% 62.6%, 74.0% 55.7%, 77.5% 48.8%, 80.9% 41.8%, 84.3% 34.9%, 87.5% 27.9%, 90.7% 21.0%, 93.9% 14.0%, 97.0% 7.0%, 100.0% 0.0%);
+    --shape-l: polygon(0.0% 0.0%, 4.6% 4.3%, 9.1% 8.7%, 13.6% 13.1%, 18.1% 17.6%, 22.5% 22.0%, 26.9% 26.5%, 31.2% 31.0%, 35.6% 35.6%, 39.8% 40.1%, 44.1% 44.7%, 48.3% 49.3%, 52.5% 54.0%, 48.4% 57.6%, 44.2% 61.3%, 40.0% 64.9%, 35.8% 68.7%, 31.5% 72.4%, 27.1% 76.2%, 22.7% 80.1%, 18.3% 84.0%, 13.8% 87.9%, 9.2% 91.9%, 4.6% 95.9%, 0.0% 100.0%);
+    --shape-r: polygon(100.0% 0.0%, 95.4% 4.3%, 90.9% 8.7%, 86.4% 13.1%, 81.9% 17.6%, 77.5% 22.0%, 73.1% 26.5%, 68.8% 31.0%, 64.4% 35.6%, 60.2% 40.1%, 55.9% 44.7%, 51.7% 49.3%, 47.5% 54.0%, 51.6% 57.6%, 55.8% 61.3%, 60.0% 64.9%, 64.2% 68.7%, 68.5% 72.4%, 72.9% 76.2%, 77.3% 80.1%, 81.7% 84.0%, 86.2% 87.9%, 90.8% 91.9%, 95.4% 95.9%, 100.0% 100.0%);
+    --shape-b: polygon(0.0% 100.0%, 4.1% 95.6%, 8.2% 91.3%, 12.3% 87.2%, 16.4% 83.1%, 20.6% 79.0%, 24.8% 75.1%, 28.9% 71.3%, 33.1% 67.6%, 37.3% 63.9%, 41.5% 60.3%, 45.8% 56.9%, 50.0% 53.5%, 54.2% 56.9%, 58.5% 60.3%, 62.7% 63.9%, 66.9% 67.6%, 71.1% 71.3%, 75.2% 75.1%, 79.4% 79.0%, 83.6% 83.1%, 87.7% 87.2%, 91.8% 91.3%, 95.9% 95.6%, 100.0% 100.0%);
+    --env-liner: var(--sky-100);
+    --env-motif-color: #ffffff;
+    --env-motif-opacity: .5;
+    --env-motif-size: calc(var(--w) * .1);
+    --seal-color: var(--sky-700);
+    --seal-center: var(--butter);
+
+    /* Letter */
+    --letter-bg: #ffffff;
+    --letter-ink: #2c5877;
+    --letter-line: var(--sky-200);
+    --letter-accent: var(--sky-400);
+
+    /* Sizes: the whole envelope scales from --w */
+    --w: min(600px, 92vw);
+    --aspect: .6;
+    --h: calc(var(--w) * var(--aspect));
+    --rise-space: .8;            /* empty space above the envelope, in envelope heights */
+    --lw: calc(var(--w) * .84);  /* folded letter width */
+    --ph: calc(var(--h) * .6);   /* one folded panel; the unfolded sheet is 3 panels tall */
+
+    /* Fonts */
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+    /* Motion (JavaScript reads these too) */
+    --t-flap: .8s;
+    --t-letter: .7s;
+    --t-fold: .9s;               /* each unfold step */
+    --t-away: .8s;               /* envelope dropping away */
+
+    /* SHAPES, defined once. Colors come from the variables above. */
+    --flower-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='50' cy='31' rx='11' ry='17'/%3E%3Cellipse cx='50' cy='31' rx='11' ry='17' transform='rotate(72 50 50)'/%3E%3Cellipse cx='50' cy='31' rx='11' ry='17' transform='rotate(144 50 50)'/%3E%3Cellipse cx='50' cy='31' rx='11' ry='17' transform='rotate(216 50 50)'/%3E%3Cellipse cx='50' cy='31' rx='11' ry='17' transform='rotate(288 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='6' fill='%23000'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='100' height='100' mask='url(%23m)'/%3E%3C/svg%3E");
+    --leaf-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath transform='rotate(45 50 50)' d='M50 30 C62 41 62 59 50 70 C38 59 38 41 50 30Z'/%3E%3C/svg%3E");
+
+    /* TEXTURE, defined once. Used by every envelope part through .tex */
+    --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 -.1'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .45' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg-top: #0f2436; --bg-bottom: #17384f;
+      --bg-motif-color: #2d5e80; --bg-motif-opacity: .35;
+      --bloom-color: #2d5e80; --bloom-opacity: .6;
+      --hint-color: #a9cfe8; --shadow-color: rgba(0, 0, 0, .5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-top: #0f2436; --bg-bottom: #17384f;
+    --bg-motif-color: #2d5e80; --bg-motif-opacity: .35;
+    --bloom-color: #2d5e80; --bloom-opacity: .6;
+    --hint-color: #a9cfe8; --shadow-color: rgba(0, 0, 0, .5);
+  }
+  /* ===================== end of theme ===================== */
+
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--bg-top); }
+  body {
+    margin: 0;
+    min-height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    padding: 0 16px 48px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) fixed;
+    color: var(--hint-color);
+    font-family: var(--font-body);
+    overflow: hidden;
+  }
+
+  /* One mask rule paints flower + leaf patterns for both the page and the envelope */
+  .motif::after {
+    content: ""; position: absolute; inset: 0;
+    background: var(--m-color); opacity: var(--m-opacity);
+    -webkit-mask-image: var(--flower-shape), var(--leaf-shape);
+            mask-image: var(--flower-shape), var(--leaf-shape);
+    -webkit-mask-size: var(--m-size); mask-size: var(--m-size);
+    -webkit-mask-repeat: repeat; mask-repeat: repeat;
+    -webkit-mask-position: 0 0, calc(var(--m-size) * .5) calc(var(--m-size) * .5);
+            mask-position: 0 0, calc(var(--m-size) * .5) calc(var(--m-size) * .5);
+  }
+  .bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+        --m-color: var(--bg-motif-color); --m-opacity: var(--bg-motif-opacity); --m-size: var(--bg-motif-size); }
+  .bloom {
+    position: absolute; width: var(--bloom-size); aspect-ratio: 1;
+    background: var(--bloom-color); opacity: var(--bloom-opacity);
+    -webkit-mask: var(--flower-shape) center / contain no-repeat;
+            mask: var(--flower-shape) center / contain no-repeat;
+  }
+  .bloom.a { left: calc(var(--bloom-size) * -.3); top: calc(var(--bloom-size) * -.3); transform: rotate(14deg); }
+  .bloom.b { right: calc(var(--bloom-size) * -.3); bottom: calc(var(--bloom-size) * -.3); transform: rotate(-20deg); }
+
+  .tex {
+    background-color: var(--c);
+    background-image: var(--sh, linear-gradient(#0000, #0000)), var(--paper);   /* --sh is a gradient */
+    background-size: auto, 260px 260px;
+  }
+  .motif { --m-color: var(--env-motif-color); --m-opacity: var(--env-motif-opacity); --m-size: var(--env-motif-size); }
+
+  .stage {
+    position: relative; z-index: 1;
+    width: var(--w); height: var(--h);
+    margin-top: calc(var(--h) * var(--rise-space));
+    perspective: 1600px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage:focus-visible { outline: 3px solid var(--sky-700); outline-offset: 8px; }
+  .stage > * { position: absolute; }
+
+  .back { inset: 0; --c: var(--env-back); --sh: linear-gradient(rgba(10,50,90,.24), rgba(10,50,90,0) 55%); box-shadow: 0 20px 44px var(--shadow-color); z-index: 0; }
+
+  .pocket { inset: 0; z-index: 3; pointer-events: none; }
+  .pocket i { position: absolute; inset: 0; }
+  .pl { --c: var(--env-side); --sh: linear-gradient(90deg,  rgba(255,255,255,.07), rgba(18,70,110,.13)); clip-path: var(--shape-l); }
+  .pr { --c: var(--env-side); --sh: linear-gradient(270deg, rgba(255,255,255,.07), rgba(18,70,110,.13)); clip-path: var(--shape-r); }
+  .pb { --c: var(--env-bottom); --sh: linear-gradient(0deg, rgba(255,255,255,.13), rgba(255,255,255,0) 55%, rgba(18,70,110,.07)); clip-path: var(--shape-b); }
+
+  .flap {
+    left: 0; top: 0; width: 100%; height: var(--flap-h);
+    transform-origin: 50% 0; transform-style: preserve-3d;
+    z-index: 4;
+    transition: transform var(--t-flap) ease, z-index 0s calc(var(--t-flap) / 2), translate var(--t-away) ease-in-out;
+  }
+  .flap i { position: absolute; inset: 0; clip-path: var(--flap-shape); backface-visibility: hidden; }
+  .f-out { --c: var(--env-flap); --sh: linear-gradient(180deg, rgba(18,70,110,.17), rgba(18,70,110,0) 24%, rgba(255,255,255,.1)); }
+  .f-in  { --c: var(--env-liner); --sh: linear-gradient(180deg, rgba(18,70,110,.14), rgba(18,70,110,0) 32%); transform: rotateY(180deg); --m-color: var(--sky-300); --m-opacity: .6; }
+  .stage.open .flap { transform: rotateX(180deg); z-index: 1; }
+
+  /* The seal is a child of .flap (not of the clipped face), pinned to the flap tip, so it flips with the flap and is never cut off */
+  .seal { position: absolute; left: 50%; top: 97%; width: calc(var(--w) * .11); aspect-ratio: 1;
+          transform: translate(-50%, -50%); backface-visibility: hidden; filter: drop-shadow(0 2px 3px rgba(20,60,90,.35)); }
+  .seal::before { content: ""; position: absolute; inset: 0; background: var(--seal-color);
+          -webkit-mask: var(--flower-shape) center / contain no-repeat; mask: var(--flower-shape) center / contain no-repeat; }
+  .seal::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18%; aspect-ratio: 1;
+          transform: translate(-50%, -50%); border-radius: 50%; background: var(--seal-center); }
+  .stage.open .seal { animation: pop .45s ease forwards; }
+  @keyframes pop { 35% { scale: 1.18; } 100% { scale: .2; opacity: 0; } }
+  @media (hover: hover) { .stage:not(.open):hover .flap { transform: rotateX(9deg); } }
+
+  /* ---- Letter: three equal panels. The middle one stays put; top and bottom are hinged to it and fold toward the viewer ---- */
+  .letter {
+    left: 50%; bottom: 5%; width: var(--lw); height: var(--ph); margin-left: calc(var(--lw) * -.5);
+    z-index: 2; transform-style: preserve-3d;
+    color: var(--letter-ink); font-family: var(--font-body);
+    font-size: clamp(11px, calc(var(--w) / 40), 16px); line-height: 1.6;
+    transition: transform var(--t-letter) cubic-bezier(.4, 0, .2, 1);
+  }
+  .letter.rise  { transform: translateY(calc(var(--h) * -.95)); }
+  .letter.front { transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--s, 1)); }
+  .letter.over  { z-index: 6; }
+  .panel { position: absolute; left: 0; width: 100%; height: 100%; transform-style: preserve-3d; }
+  .mid { top: 0; }
+  .hinge { transition: transform var(--t-fold) cubic-bezier(.45, .05, .2, 1); }
+  .hinge.top { bottom: 100%; transform-origin: 50% 100%; transform: translateZ(2px) rotateX(-180deg); }
+  .hinge.bot { top: 100%;    transform-origin: 50% 0;    transform: translateZ(1px) rotateX(180deg); }
+  .letter.u1 .hinge.top, .letter.u2 .hinge.bot { transform: translateZ(0) rotateX(0deg); }
+  .face { position: absolute; inset: 0; box-sizing: border-box; padding: 7% 8%; overflow: hidden;
+          backface-visibility: hidden; --c: var(--letter-bg); }
+  .face.out { transform: rotateX(180deg); display: grid; place-items: center; text-align: center; }
+  .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }   /* crease shading */
+  .top .in::after { background: linear-gradient(to top, rgba(44,106,150,.14), #0000 16%); }
+  .bot .in::after { background: linear-gradient(rgba(44,106,150,.14), #0000 16%); }
+  .mid .in::after { background: linear-gradient(rgba(44,106,150,.1), #0000 12%, #0000 88%, rgba(44,106,150,.1)); }
+  /* one soft shadow under the whole sheet, growing as it unfolds */
+  .letter::before { content: ""; position: absolute; left: 0; width: 100%; top: 0; height: 100%; border-radius: 3px; opacity: 0;
+          transform: translateZ(-3px); box-shadow: 0 18px 44px var(--shadow-color);
+          transition: opacity var(--t-letter), top var(--t-fold), height var(--t-fold); }
+  .letter.front::before { opacity: 1; }
+  .letter.u1::before { top: -100%; height: 200%; }
+  .letter.u2::before { top: -100%; height: 300%; }
+  /* the envelope drops away once the letter is out */
+  .back, .pocket { transition: translate var(--t-away) ease-in-out; }
+  .stage.away .back, .stage.away .pocket, .stage.away .flap, .stage.away .flap-shadow { translate: 0 calc(var(--h) * 2.2); }
+  /* soft shadow the flap throws on the pocket: tight when closed, larger while it lifts, gone once it lies open */
+  .flap-shadow { left: 0; top: 0; width: 100%; height: var(--flap-h); z-index: 3; pointer-events: none;
+          filter: blur(4px); opacity: .26; transform: translateY(3px);
+          transition: opacity .35s ease .45s, transform var(--t-flap) ease, translate var(--t-away) ease-in-out; }
+  .flap-shadow i { position: absolute; inset: 0; background: #12466e; clip-path: var(--flap-shape); }
+  .stage.open .flap-shadow { opacity: 0; transform: translateY(12px);
+          transition: opacity .45s ease, transform var(--t-flap) ease, translate var(--t-away) ease-in-out; }
+  @media (hover: hover) { .stage:not(.open):hover .flap-shadow { opacity: .34; transform: translateY(6px); } }
+
+  .mark { display: block; width: 1.7em; aspect-ratio: 1; margin-bottom: .5em; background: var(--letter-accent);
+          -webkit-mask: var(--flower-shape) center / contain no-repeat; mask: var(--flower-shape) center / contain no-repeat; }
+  .letter h2 { margin: 0 0 .35em; font-family: var(--font-display); font-weight: 600; font-size: 1.6em; line-height: 1.15; }
+  .letter p  { margin: 0; max-width: 34em; }
+  .letter p + p { margin-top: .6em; }
+  .letter h2.cover { margin: 0; font-style: italic; font-weight: 500; font-size: 2.1em; }
+  .out .mark { margin: 0 auto .4em; }
+  .sign { margin-top: .9em !important; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.35em; }
+
+  .hint { position: relative; z-index: 1; margin: 32px 0 0; max-width: 90vw; text-align: center; font-size: 15px; letter-spacing: .02em; min-height: 1.5em; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><span class="bloom a"></span><span class="bloom b"></span></div>
+
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Envelope: click to go to the next step">
+  <div class="back tex"></div>
+  <div class="flap">
+    <i class="f-out tex motif"></i>
+    <i class="f-in tex motif"></i>
+    <span class="seal"></span>
+  </div>
+  <div class="pocket">
+    <i class="pl tex motif"></i><i class="pr tex motif"></i><i class="pb tex motif"></i>
+  </div>
+  <div class="flap-shadow" aria-hidden="true"><i></i></div>
+  <div class="letter" id="letter">
+    <div class="panel hinge top">
+      <div class="face in tex"><span class="mark"></span><h2>Dear friend,</h2><p>A few blooms, a little sky, and a note just for you.</p></div>
+      <div class="face out tex"><div><span class="mark"></span><h2 class="cover">For you</h2></div></div>
+    </div>
+    <div class="panel mid">
+      <div class="face in tex"><p>Replace these words with your own. Each fold holds its own part of the letter, so a longer message can unfold one panel at a time, like turning a page.</p></div>
+    </div>
+    <div class="panel hinge bot">
+      <div class="face in tex"><p>Wherever this finds you, I hope the sky is as clear as it is here today.</p><p class="sign">With warmth, you</p></div>
+      <div class="face out tex"></div>
+    </div>
+  </div>
+</div>
+
+<p class="hint" id="hint" aria-live="polite"></p>
+
+<script>
+  const stage = document.getElementById('stage');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  const css = getComputedStyle(document.documentElement);
+  const ms = name => parseFloat(css.getPropertyValue(name)) * 1000 + 60;   // reads --t-* from the theme
+  const wait = n => new Promise(r => setTimeout(r, n));
+  const hints = [
+    'Click the envelope to open it',
+    'Click to take the letter out',
+    'Click to unfold it',
+    'Click to unfold the rest',
+    'Click to fold it away'
+  ];
+  let state = 0, busy = false;
+
+  // Centre the folded letter in the viewport and size it so the unfolded sheet (3 panels) fits.
+  // 0.84 / 0.6 / 0.05 mirror --lw, --ph and the letter's bottom offset in the theme.
+  function place() {
+    const r = stage.getBoundingClientRect(), ph = r.height * .6, lw = r.width * .84;
+    const cx = r.left + r.width / 2, cy = r.bottom - r.height * .05 - ph / 2;
+    const s = Math.min(1.25, innerHeight * .9 / (3 * ph), innerWidth * .94 / lw);
+    letter.style.setProperty('--tx', (innerWidth / 2 - cx) + 'px');
+    letter.style.setProperty('--ty', (innerHeight / 2 - cy) + 'px');
+    letter.style.setProperty('--s', s);
+  }
+  addEventListener('resize', () => { if (state >= 2) place(); });
+
+  async function next() {
+    if (busy) return;
+    busy = true;
+    if (state === 0) {                                   // 1. seal pops, flap opens
+      stage.classList.add('open');
+      await wait(ms('--t-flap'));
+    } else if (state === 1) {                            // 2. letter rises clear, then comes forward as the envelope drops away
+      letter.classList.add('rise');
+      await wait(ms('--t-letter'));
+      place();
+      letter.classList.add('over', 'front');
+      stage.classList.add('away');
+      await wait(ms('--t-letter') + 200);
+    } else if (state === 2) {                            // 3. top panel unfolds
+      letter.classList.add('u1');
+      await wait(ms('--t-fold'));
+    } else if (state === 3) {                            // 4. bottom panel unfolds
+      letter.classList.add('u2');
+      await wait(ms('--t-fold'));
+    } else {                                             // 5. everything in reverse
+      letter.classList.remove('u2');  await wait(ms('--t-fold'));
+      letter.classList.remove('u1');  await wait(ms('--t-fold'));
+      stage.classList.remove('away'); letter.classList.remove('front');
+      await wait(ms('--t-letter') + 200);
+      letter.classList.remove('over'); await wait(60);
+      letter.classList.remove('rise'); await wait(ms('--t-letter'));
+      stage.classList.remove('open');  await wait(ms('--t-flap'));
+    }
+    state = (state + 1) % 5;
+    hint.textContent = hints[state];
+    busy = false;
+  }
+
+  stage.addEventListener('click', next);
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+  });
+  hint.textContent = hints[0];
+</script>
+</body>
+</html>

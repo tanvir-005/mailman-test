@@ -1,0 +1,16 @@
+.preview { display: grid; gap: var(--space-3); justify-items: center; }
+.cover { font-size: 0.875rem; color: var(--text-muted); text-align: center; }
+.sheet { display: grid; gap: 0; justify-items: center; }
+.row { display: grid; justify-items: center; }
+.label {
+  font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); margin: var(--space-3) 0 var(--space-1);
+}
+.panel {
+  position: relative; width: var(--lw); height: var(--ph);
+  border-radius: 3px; box-shadow: 0 6px 18px var(--shadow-color);
+  outline: 2px solid transparent; outline-offset: 3px;
+  transition: outline-color var(--dur) var(--ease);
+}
+.active { outline-color: var(--focus); }
+.over { outline-color: var(--danger); }

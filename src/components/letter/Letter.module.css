@@ -1,0 +1,64 @@
+/* Paper texture, flower pattern and letter typography, shared by the envelope,
+   the studio preview and the hidden measuring rig, so all three lay text out identically. */
+
+.tex {
+  background-color: var(--c);
+  background-image: var(--sh, linear-gradient(#0000, #0000)), var(--paper);
+  background-size: auto, 260px 260px;
+}
+
+.motif { --m-color: var(--env-motif-color); --m-opacity: var(--env-motif-opacity); --m-size: var(--env-motif-size); }
+.motif::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--m-color); opacity: var(--m-opacity);
+  -webkit-mask-image: var(--flower-shape), var(--leaf-shape);
+          mask-image: var(--flower-shape), var(--leaf-shape);
+  -webkit-mask-size: var(--m-size); mask-size: var(--m-size);
+  -webkit-mask-repeat: repeat; mask-repeat: repeat;
+  -webkit-mask-position: 0 0, calc(var(--m-size) * .5) calc(var(--m-size) * .5);
+          mask-position: 0 0, calc(var(--m-size) * .5) calc(var(--m-size) * .5);
+}
+
+/* Everything is sized in em from --w, so the layout is identical at every screen size. */
+.type {
+  color: var(--letter-ink);
+  font-family: var(--font-body);
+  font-size: calc(var(--w) / 36);
+  line-height: 1.5;
+  --pad-y: 5%;
+  --pad-x: 7%;
+}
+.type h2 {
+  margin: 0 0 .35em; font-family: var(--font-display); font-weight: 600;
+  font-size: 1.5em; line-height: 1.15; overflow-wrap: anywhere;
+}
+.type p { margin: 0; max-width: 34em; overflow-wrap: anywhere; }
+.type p + p { margin-top: .6em; }
+.type h2.cover { margin: 0; font-style: italic; font-weight: 500; font-size: 2.1em; }
+.sign {
+  margin-top: .9em !important; font-family: var(--font-display); font-style: italic;
+  font-weight: 500; font-size: 1.35em;
+}
+.mark {
+  display: block; width: 1.7em; aspect-ratio: 1; margin: 0 auto .4em; background: var(--letter-accent);
+  -webkit-mask: var(--flower-shape) center / contain no-repeat; mask: var(--flower-shape) center / contain no-repeat;
+}
+.coverBox { max-width: 100%; }
+
+/* A flat (unfolded) panel, used by the studio preview. Same box as a folded panel face. */
+.faceFlat {
+  position: absolute; inset: 0; box-sizing: border-box; padding: var(--pad-y) var(--pad-x); overflow: hidden;
+  --c: var(--letter-bg);
+}
+
+/* Hidden rig used to measure how much text fits in a fold. Fixed reference size. */
+.rig {
+  position: fixed; left: -10000px; top: 0; visibility: hidden; pointer-events: none;
+  --w: 600px; --aspect: .6;
+  --h: calc(var(--w) * var(--aspect));
+  --lw: calc(var(--w) * .84);
+  --ph: calc(var(--h) * .6);
+  width: var(--lw);
+}
+.rigPanel { position: relative; width: var(--lw); height: var(--ph); }
+.rigFace { position: absolute; inset: 0; box-sizing: border-box; padding: var(--pad-y) var(--pad-x); overflow: hidden; }
